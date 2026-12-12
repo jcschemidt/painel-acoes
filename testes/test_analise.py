@@ -167,3 +167,4 @@ def test_janela_sem_chave_explica(admin, yahoo):
     clicar(app, "Análise do Dia")
     sem_erro_tecnico(app)
     assert "falta a chave" in app.error[0].value
+    assert "Análise gerada às" not in textos(app)

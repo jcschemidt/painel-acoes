@@ -22,16 +22,16 @@ def _mostrar_erro(erro: agente.ErroIA, administrador: bool) -> None:
         st.markdown(f"**O que fazer:** {erro.dica_admin}")
 
 
-def _cabecalho(periodo: str, inicio, fim, hora: str, sem_dados: list) -> None:
-    st.caption(
-        f"Período: {periodo} · de {inicio:%d/%m/%Y} a {fim:%d/%m/%Y}  \n"
-        f"Análise gerada às {hora}"
-    )
+def _cabecalho(periodo: str, inicio, fim, sem_dados: list):
+    """Mostra o período e devolve o lugar onde vai a hora da análise."""
+    st.caption(f"Período: {periodo} · de {inicio:%d/%m/%Y} a {fim:%d/%m/%Y}")
+    linha_da_hora = st.empty()
     if sem_dados:
         st.warning(
             f"Ficaram de fora desta análise, por falta de dados: {', '.join(sem_dados)}.",
             icon=":material/search_off:",
         )
+    return linha_da_hora
 
 
 def _conteudo(periodo: str) -> None:
@@ -55,15 +55,15 @@ def _conteudo(periodo: str) -> None:
     identificacao = (
         usuario["id"], periodo, tuple(codigo for codigo, _, _ in com_dados), tuple(sem_dados)
     )
+    linha_da_hora = _cabecalho(periodo, inicio, fim, sem_dados)
     pronta = agente.guardada(identificacao)
     if pronta:
-        _cabecalho(periodo, inicio, fim, pronta["hora"], sem_dados)
+        linha_da_hora.caption(f"Análise gerada às {pronta['hora']}")
         st.markdown(_na_tela(pronta["texto"]))
         return
 
     agora = dt.datetime.now(cotacoes.FUSO)
     hora = f"{agora:%H:%M}"
-    _cabecalho(periodo, inicio, fim, hora, sem_dados)
     # Só o primeiro nome vai para a IA
     primeiro_nome = (usuario["nome"].split() or ["visitante"])[0]
     pedacos = []
@@ -79,6 +79,8 @@ def _conteudo(periodo: str) -> None:
         texto = receber()
         with st.spinner("A inteligência artificial está lendo os números..."):
             primeiro = next(texto, "")
+        # A hora só aparece quando a IA começa de fato a escrever
+        linha_da_hora.caption(f"Análise gerada às {hora}")
         st.write_stream(itertools.chain([primeiro], texto))
     except agente.ErroIA as erro:
         _mostrar_erro(erro, usuario["tipo"] == "admin")
