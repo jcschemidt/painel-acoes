@@ -1,0 +1,36 @@
+# Configurações do app (aparência e segurança)
+
+[server]
+# No computador, só ele mesmo consegue abrir o app. No servidor, o railway.toml
+# substitui este endereço na hora de ligar.
+# Usamos o número 127.0.0.1 ("este computador"): neste Mac o nome "localhost"
+# não é reconhecido pelo sistema.
+address = "127.0.0.1"
+# Não pede e-mail no Terminal na primeira execução
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+# Endereço que o navegador abre
+serverAddress = "127.0.0.1"
+
+[client]
+# Nunca mostra erro técnico na tela; esconde o menu de programador
+showErrorDetails = "none"
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#1f6fcc"
+backgroundColor = "#f7f8fa"
+secondaryBackgroundColor = "#eceff4"
+textColor = "#17202e"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#101a2c"
+secondaryBackgroundColor = "#1c2942"
+textColor = "#e8edf5"
+borderColor = "#2b3a57"

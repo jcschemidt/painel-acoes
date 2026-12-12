@@ -1,0 +1,166 @@
+# Painel de Ações
+
+Um site para acompanhar ações da bolsa brasileira (B3).
+Cada pessoa entra com o próprio usuário e senha e vê a própria carteira.
+As cotações vêm do Yahoo Finance.
+
+Feito com Python, Streamlit, SQLite, pandas, Plotly e bcrypt. Roda no computador ou
+publicado no Railway.
+
+> Os dados podem ter cerca de 15 minutos de atraso e servem só para consulta.
+> Não são recomendação de investimento.
+
+## O que o app faz
+
+| Página | Para que serve |
+|---|---|
+| **Ações** | Cards, gráfico de preço, gráfico de desempenho e tabela das ações da sua carteira. Botões de período: 1 mês, 3 meses, 6 meses, no ano, 1 ano e máximo. Dá para baixar em CSV. |
+| **Minha carteira** | Adicionar ou remover ações. Todo mundo começa com PETR4, ITUB4 e VALE3. |
+| **Minha conta** | Ver seus dados e trocar a senha. |
+| **Administração** | Só para administradores: criar, redefinir senha, promover, rebaixar e excluir usuários. |
+
+## Como abrir o app no computador
+
+**Jeito fácil:** no Finder, abra a pasta do projeto e dê **dois cliques em `iniciar.command`**.
+
+1. Abre uma janela preta (o Terminal). Deixe-a aberta: ela é o "motor" do app.
+2. O navegador abre em **http://127.0.0.1:8501**. Se não abrir, digite esse endereço.
+3. Para desligar o app, feche a janela preta.
+
+Se o Mac perguntar se o Terminal pode acessar a pasta Documentos, clique em **OK**.
+
+**Pelo Terminal (alternativa):** na pasta do projeto, digite `bash iniciar.command` e aperte Enter.
+
+## Primeiro acesso (criar o administrador)
+
+Na primeira vez não existe ninguém cadastrado. Você diz quem será o primeiro administrador
+num arquivo que fica fora do código:
+
+1. Abra a pasta do projeto no **VS Code**.
+2. Na lista de arquivos à esquerda, abra a pasta `.streamlit` e clique em `secrets.toml`.
+3. Preencha os quatro campos, **mantendo as aspas**:
+
+   ```toml
+   [primeiro_admin]
+   nome = "Seu Nome Completo"
+   usuario = "admin"
+   email = "voce@exemplo.com"
+   senha = "uma senha sua, com 8 caracteres ou mais"
+   ```
+
+4. Salve com `Command + S`.
+5. Abra o app (ou atualize a página, se já estiver aberto) e entre com esse usuário e senha.
+6. **Depois que entrar, volte ao arquivo, apague a senha** (deixe `senha = ""`) e salve.
+   O app não precisa mais dela.
+
+O nome de usuário aceita de 3 a 30 caracteres: letras sem acento, números, ponto, traço
+e sublinhado.
+
+## Como criar usuários
+
+1. Entre como administrador e clique em **Administração**.
+2. Em **Criar usuário**, preencha nome completo, nome de usuário e e-mail.
+3. Aparece uma **senha temporária**. Anote e passe à pessoa: ela **não será mostrada de novo**.
+4. No primeiro acesso, a pessoa é obrigada a criar uma senha nova.
+
+**Alguém esqueceu a senha?** Em **Gerenciar um usuário**, escolha a pessoa e clique em
+**Redefinir senha**. Aparece uma senha temporária nova.
+
+Proteções: você não consegue excluir a si mesmo, e o sistema nunca fica sem administrador.
+
+## Como testar (roteiro)
+
+Siga na ordem. Use uma **janela anônima** do navegador (`Command + Shift + N`) para o
+segundo usuário, assim os dois ficam abertos ao mesmo tempo.
+
+| # | Faça | O que deve acontecer |
+|---|---|---|
+| 1 | Abra o app | Só aparece a tela de entrada |
+| 2 | Tente entrar com uma senha errada | "Usuário ou senha incorretos." |
+| 3 | Entre como administrador | Página "Ações" com três cards e o menu com quatro itens |
+| 4 | Aperte `F5` (ou `Command + R`) | Você continua logado |
+| 5 | Clique em cada período | Os gráficos e a tabela mudam |
+| 6 | Passe o mouse sobre um gráfico | Aparecem a data e os valores |
+| 7 | Clique em "Baixar resumo (CSV)" | Um arquivo que abre no Excel ou Numbers |
+| 8 | Em "Minha carteira", adicione `WEGE3` | Aparece na lista e na página "Ações" |
+| 9 | Adicione `XXXX9` | "Não encontrei a ação XXXX9" |
+| 10 | Remova a `ITUB4` | Some da lista |
+| 11 | Em "Administração", crie um usuário | Aparece a senha temporária |
+| 12 | Na janela anônima, entre com o usuário novo | Ele é obrigado a criar uma senha |
+| 13 | Depois de criar a senha | Menu **sem** "Administração" e carteira com PETR4, ITUB4 e VALE3 |
+| 14 | Na janela do administrador, redefina a senha desse usuário | Na janela anônima, ao clicar em algo, ele volta para a entrada |
+| 15 | Escolha você mesmo em "Gerenciar um usuário" | "Excluir" e "Rebaixar" ficam apagados |
+| 16 | Feche o app (janela preta) e abra de novo | Usuários e carteiras continuam lá |
+| 17 | Clique em "Sair" e aperte `F5` | Continua na tela de entrada |
+
+## Problemas comuns
+
+| O que aparece | O que fazer |
+|---|---|
+| "Falta um passo: criar o primeiro administrador" | Preencha o `secrets.toml` (veja "Primeiro acesso"), salve e atualize a página. Confira as aspas. |
+| O navegador diz que não consegue acessar o site | O app está desligado. Abra o `iniciar.command` e use o endereço que aparece na janela preta. |
+| `http://localhost:8501` não funciona | Use `http://127.0.0.1:8501`. É o mesmo computador; neste Mac o nome "localhost" não é reconhecido por todos os programas. |
+| O endereço termina em 8502 em vez de 8501 | Já havia outra cópia do app aberta. Feche as janelas pretas antigas. |
+| "Muitas tentativas erradas" | Espere 5 minutos, ou peça ao administrador para redefinir a senha. |
+| Sua sessão terminou | Passaram 12 horas sem uso, ou o administrador redefiniu sua senha. Entre de novo. |
+| "Não consegui buscar as cotações agora" | Confira a internet e clique em "Tentar de novo". O Yahoo às vezes fica alguns minutos sem responder. |
+| "Não encontrei a ação" | Confira o código na B3 (ex.: `BBAS3`, sem `.SA`). |
+| "Algo deu errado por aqui" | Atualize a página. Se continuar, envie o arquivo `dados/erros.log` para quem te ajuda. |
+| `iniciar.command` não abre | No Terminal, na pasta do projeto: `bash iniciar.command` |
+
+**O único administrador esqueceu a senha?** No Terminal, na pasta do projeto:
+
+```bash
+.venv/bin/python recuperar_admin.py
+```
+
+Digite o nome de usuário quando ele perguntar. Ele mostra uma senha temporária.
+
+## Seus dados
+
+- Tudo (usuários, senhas e carteiras) fica em `dados/app.db`. **Não apague a pasta `dados`.**
+- Cópia de segurança: com o app desligado, copie a pasta `dados` para outro lugar.
+- As senhas são guardadas embaralhadas (bcrypt). Ninguém consegue lê-las, nem você.
+- Nunca envie a ninguém o `secrets.toml` nem a pasta `dados`.
+
+## Publicação na internet (Railway)
+
+O site é publicado a partir do GitHub: **cada envio para a branch `main` publica a versão
+nova sozinho**. Durante a troca ele fica alguns segundos fora do ar.
+
+No Railway, o serviço precisa de:
+
+| Item | Para quê |
+|---|---|
+| Repositório do GitHub conectado | De onde vem o código |
+| Volume (disco permanente) em `/data` | Guarda usuários e carteiras. Sem ele o app se recusa a abrir. |
+| Domínio público | O link com `https` |
+| Variáveis `APP_ADMIN_NOME`, `APP_ADMIN_USUARIO`, `APP_ADMIN_EMAIL`, `APP_ADMIN_SENHA` | Criam o primeiro administrador. Depois do primeiro acesso, apague `APP_ADMIN_SENHA`. |
+
+O modo de ligar o app está em `railway.toml` e a versão do Python em `.python-version`.
+
+### Comandos úteis (na pasta do projeto)
+
+| Comando | O que faz |
+|---|---|
+| `railway status` | Mostra o projeto ligado a esta pasta |
+| `railway logs` | Mostra o que está acontecendo no servidor |
+| `railway restart` | Reinicia o site |
+| `railway ssh -- python recuperar_admin.py` | Nova senha temporária para um administrador |
+
+### Segurança: o que está feito e o que falta
+
+- Senhas guardadas só como bcrypt; sessões, só como resumo do código.
+- 5 erros seguidos bloqueiam o nome por 5 minutos; 20 erros do mesmo endereço em
+  15 minutos bloqueiam o endereço.
+- Conexão `https`, com o cookie marcado como `Secure`.
+- Limitação conhecida: o cookie não é `HttpOnly`, porque é gravado pelo próprio navegador.
+  Resolver isso exige trocar a forma de login (um proxy ou servidor próprio).
+
+## Arquivos do projeto
+
+- `app.py`: porta de entrada (login e menu).
+- `paginas/`: as telas. `nucleo/`: as regras, o banco e a busca de cotações.
+- `testes/`: testes automáticos. Para rodar:
+  `.venv/bin/python -m pip install -r requirements-testes.txt` (só na primeira vez) e depois
+  `.venv/bin/python -m pytest testes`
