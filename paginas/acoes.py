@@ -6,6 +6,7 @@ import streamlit as st
 
 from nucleo import autenticacao, cotacoes, interface
 from nucleo.interface import numero_br
+from paginas import analise
 
 PERIODO_PADRAO = "No ano"
 
@@ -222,3 +223,5 @@ def mostrar() -> None:
         "Período", list(cotacoes.PERIODOS), key="botoes_periodo", on_change=_guardar_periodo
     )
     _painel(st.session_state["periodo"])
+    # Fora do _painel: a atualização automática não mexe na janela da análise
+    analise.mostrar(st.session_state["periodo"])

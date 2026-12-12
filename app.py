@@ -6,7 +6,7 @@ import threading
 
 import streamlit as st
 
-from nucleo import autenticacao, banco, cotacoes, interface
+from nucleo import agente, autenticacao, banco, cotacoes, interface
 from paginas import acoes, administracao, carteira, conta, entrada
 
 st.set_page_config(page_title="Painel de Ações", page_icon=":material/monitoring:", layout="wide")
@@ -15,6 +15,7 @@ st.set_page_config(page_title="Painel de Ações", page_icon=":material/monitori
 def preparar_registro_de_erros() -> None:
     """Erros técnicos vão para erros.log (e para o Railway), nunca para a tela."""
     registro = logging.getLogger("painel")
+    registro.setLevel(logging.INFO)  # inclui o consumo de cada análise da IA
     if not registro.handlers:
         destinos = [logging.FileHandler(banco.pasta_dados() / "erros.log", encoding="utf-8")]
         if banco.no_railway():
@@ -25,8 +26,8 @@ def preparar_registro_de_erros() -> None:
 
 
 @st.cache_resource(show_spinner=False)
-def conferir_yahoo_no_servidor() -> None:
-    """Uma vez por ligada, anota nos registros se o Yahoo responde ao servidor."""
+def conferir_servicos_no_servidor() -> None:
+    """Uma vez por ligada, anota se o Yahoo e a Anthropic respondem ao servidor."""
 
     def conferir() -> None:
         registro = logging.getLogger("painel")
@@ -34,6 +35,12 @@ def conferir_yahoo_no_servidor() -> None:
             registro.warning("Conferência do Yahoo: respondeu.")
         else:
             registro.warning("Conferência do Yahoo: NÃO respondeu.")
+        if agente.alcancavel():
+            registro.warning("Conferência da Anthropic: alcançável.")
+        else:
+            registro.warning("Conferência da Anthropic: NÃO alcançável.")
+        if not agente.chave():
+            registro.warning("Conferência da Anthropic: chave não configurada.")
 
     threading.Thread(target=conferir, daemon=True).start()
 
@@ -139,7 +146,7 @@ def principal() -> None:
         st.stop()
     preparar_registro_de_erros()
     if banco.no_railway():
-        conferir_yahoo_no_servidor()
+        conferir_servicos_no_servidor()
     banco.criar_tabelas()
     interface.aplicar_estilo()
     garantir_primeiro_admin()

@@ -28,6 +28,18 @@ ESTILO = """
 .block-container { padding-top: 3rem; max-width: 1200px; }
 [data-testid="stMetric"] { background: #ffffff; }
 h1 { letter-spacing: -0.02em; }
+
+/* Botão "Análise do Dia": fixo no canto inferior direito, mesmo rolando a página */
+.st-key-analise_do_dia {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 999;
+    width: auto !important;
+}
+.st-key-analise_do_dia button {
+    border-radius: 999px; padding: 0.7rem 1.3rem;
+    box-shadow: 0 6px 20px rgba(16, 26, 44, 0.3);
+}
+/* Sobra no fim da página para o botão não cobrir o conteúdo */
+.stMainBlockContainer:has(.st-key-analise_do_dia) { padding-bottom: 6rem; }
 </style>
 """
 

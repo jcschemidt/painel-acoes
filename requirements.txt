@@ -4,3 +4,5 @@ yfinance==1.2.0
 pandas==2.3.3
 plotly==7.1.0
 bcrypt==5.0.0
+# Última versão que também funciona no Python 3.9 do computador
+anthropic==0.125.0

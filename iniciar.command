@@ -14,7 +14,7 @@ if [ ! -x .venv/bin/python ]; then
   python3 -m venv .venv || parar_com_aviso "Não consegui preparar o Python."
 fi
 
-if ! .venv/bin/python -c "import streamlit, yfinance, pandas, plotly, bcrypt" 2>/dev/null; then
+if ! .venv/bin/python -c "import streamlit, yfinance, pandas, plotly, bcrypt, anthropic" 2>/dev/null; then
   echo "Instalando o que falta..."
   .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt \
     || .venv/bin/python -m pip install -r requirements.txt \

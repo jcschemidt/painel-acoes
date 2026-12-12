@@ -4,7 +4,7 @@ Um site para acompanhar ações da bolsa brasileira (B3).
 Cada pessoa entra com o próprio usuário e senha e vê a própria carteira.
 As cotações vêm do Yahoo Finance.
 
-Feito com Python, Streamlit, SQLite, pandas, Plotly e bcrypt. Roda no computador ou
+Feito com Python, Streamlit, SQLite, pandas, Plotly, bcrypt e a API da Anthropic (Claude). Roda no computador ou
 publicado no Railway.
 
 **Site publicado:** <https://painel-production-8f230613.up.railway.app>
@@ -17,6 +17,7 @@ publicado no Railway.
 | Página | Para que serve |
 |---|---|
 | **Ações** | Cards, gráfico de preço, gráfico de desempenho e tabela das ações da sua carteira. Botões de período: 1 mês, 3 meses, 6 meses, no ano, 1 ano e máximo. Dá para baixar em CSV. |
+| **Análise do Dia** | Botão na página "Ações": uma inteligência artificial explica, em palavras simples, a sua carteira no período escolhido. |
 | **Minha carteira** | Adicionar ou remover ações. Todo mundo começa com PETR4, ITUB4 e VALE3. |
 | **Minha conta** | Ver seus dados e trocar a senha. |
 | **Administração** | Só para administradores: criar, redefinir senha, promover, rebaixar e excluir usuários. |
@@ -124,6 +125,45 @@ Digite o nome de usuário quando ele perguntar. Ele mostra uma senha temporária
 - Cópia de segurança: com o app desligado, copie a pasta `dados` para outro lugar.
 - As senhas são guardadas embaralhadas (bcrypt). Ninguém consegue lê-las, nem você.
 - Nunca envie a ninguém o `secrets.toml` nem a pasta `dados`.
+
+## Análise do Dia (inteligência artificial)
+
+O botão fica no canto inferior direito da página "Ações". O app calcula os números de cada
+ação (preço, variação, mínima, máxima, tendência e volatilidade) e envia **só esse resumo**
+e o primeiro nome da pessoa ao modelo Claude Haiku 5.5, o mais barato da Anthropic.
+A mesma carteira no mesmo período reaproveita a análise por 15 minutos.
+**Não é recomendação de investimento.**
+
+- **Custo:** menos de US$ 0,001 por análise (mais de 1.000 análises por US$ 1).
+- **Mudar o jeito de escrever:** edite `instrucoes_agente.md` e publique a mudança.
+
+### Configurar a chave
+
+A chave começa com `sk-ant-`. Ela nunca vai para o código nem para o GitHub.
+
+**No Railway:** serviço `painel` → **Variables** → **+ New Variable** → nome
+`ANTHROPIC_API_KEY`, valor a chave → **Add** → **Deploy**.
+
+**No computador:** abra `.streamlit/secrets.toml` no VS Code e escreva, **na primeira
+linha** (antes de `[primeiro_admin]`), `ANTHROPIC_API_KEY = "a-sua-chave"`. Salve.
+
+### Criar a própria conta na Anthropic
+
+1. Abra <https://platform.claude.com> e crie a conta (ou entre).
+2. Em **Billing** (<https://platform.claude.com/spending/billing>), compre crédito. O mínimo é US$ 5.
+3. Defina um limite de gastos, para não ter surpresa.
+4. Em **API keys** (<https://platform.claude.com/keys/api-keys>), clique em **Create key**.
+   Copie na hora: a chave só aparece uma vez.
+5. Troque o valor de `ANTHROPIC_API_KEY` no Railway e clique em **Deploy**.
+
+### Se aparecer um aviso na janela
+
+| Aviso | O que fazer |
+|---|---|
+| Falta a chave de acesso | Configure `ANTHROPIC_API_KEY` |
+| A chave não foi aceita | Copie a chave de novo, sem espaços; veja se não foi apagada ou venceu |
+| O crédito acabou | Compre crédito em **Billing** |
+| Fora do ar ou sobrecarregada | Espere alguns minutos |
 
 ## Publicação na internet (Railway)
 
