@@ -90,6 +90,9 @@ def _conteudo(periodo: str) -> None:
 
 @st.dialog("Análise do Dia", width="large")
 def _janela(periodo: str) -> None:
+    # Em telas pequenas a janela rolava sozinha até o botão "Fechar", e a pessoa começava
+    # a ler pelo fim. Este marcador invisível no topo recebe o foco no lugar do botão
+    st.html('<div tabindex="-1" data-autofocus></div>')
     corpo = st.container()
     # O botão é criado antes do texto para funcionar mesmo enquanto a IA escreve,
     # mas aparece embaixo dele
