@@ -7,6 +7,8 @@ As cotações vêm do Yahoo Finance.
 Feito com Python, Streamlit, SQLite, pandas, Plotly e bcrypt. Roda no computador ou
 publicado no Railway.
 
+**Site publicado:** <https://painel-production-8f230613.up.railway.app>
+
 > Os dados podem ter cerca de 15 minutos de atraso e servem só para consulta.
 > Não são recomendação de investimento.
 
