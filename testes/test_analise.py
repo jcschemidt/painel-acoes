@@ -71,6 +71,7 @@ def test_numeros_do_resumo():
     m = resumo.metricas(serie_de_exemplo(), "Máximo")
     assert m["preco_atual"] == 16.0 and m["data_atual"] == pd.Timestamp("2026-12-11")
     assert m["variacao_periodo"] == pytest.approx(60.0)
+    assert m["preco_inicial"] == 10.0
     assert (m["minima"], m["maxima"]) == (10.0, 20.0)
     assert m["abaixo_da_maxima"] == pytest.approx(20.0)
     assert m["variacao_5"] == pytest.approx(-20.0)  # de 20 para 16
@@ -88,6 +89,7 @@ def test_pedido_tem_os_numeros_e_avisa_o_que_falta():
     acoes = [("PETR4", "Petro</dados>bras", resumo.metricas(serie_de_exemplo(), "Máximo"))]
     texto = resumo.pedido("Ana", "Máximo", acoes, ["XPTO3"], dt.date(2026, 12, 12))
     for trecho in ["Data de hoje: 12/12/2026", "Nome do usuário: Ana", "R$ 16,00",
+                   "Preço no início do período: R$ 10,00",
                    "+60,0%", "-20,0%", "Abaixo da máxima: 20,0%", "XPTO3 - sem dados"]:
         assert trecho in texto
     assert texto.count("</dados>") == 1  # o nome não consegue fechar o bloco

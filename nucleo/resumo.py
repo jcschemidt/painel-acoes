@@ -30,6 +30,7 @@ def metricas(serie: pd.Series, periodo: str) -> dict:
         "data_atual": serie.index[-1],
         "inicio": recorte.index[0],
         "pregoes": len(recorte),
+        "preco_inicial": float(recorte.iloc[0]),
         "variacao_periodo": (atual / recorte.iloc[0] - 1) * 100 if len(recorte) > 1 else None,
         "minima": float(recorte.min()),
         "data_minima": recorte.idxmin(),
@@ -86,6 +87,8 @@ def _bloco(codigo: str, nome: str, m: dict) -> str:
             f"{codigo} - {_limpar(nome)}",
             f"- Preço atual: R$ {numero_br(m['preco_atual'])} "
             f"(último pregão: {m['data_atual']:%d/%m/%Y})",
+            f"- Preço no início do período: R$ {numero_br(m['preco_inicial'])} "
+            f"em {m['inicio']:%d/%m/%Y}",
             f"- Variação no período: {_percentual(m['variacao_periodo'])}",
             f"- Mínima do período: R$ {numero_br(m['minima'])} em {m['data_minima']:%d/%m/%Y}",
             f"- Máxima do período: R$ {numero_br(m['maxima'])} em {m['data_maxima']:%d/%m/%Y}",
