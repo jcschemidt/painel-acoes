@@ -137,7 +137,8 @@ No Railway, o serviço precisa de:
 | Domínio público | O link com `https` |
 | Variáveis `APP_ADMIN_NOME`, `APP_ADMIN_USUARIO`, `APP_ADMIN_EMAIL`, `APP_ADMIN_SENHA` | Criam o primeiro administrador. Depois do primeiro acesso, apague `APP_ADMIN_SENHA`. |
 
-O modo de ligar o app está em `railway.toml` e a versão do Python em `.python-version`.
+O modo de ligar o app está em `railpack.json` e a versão do Python em `.python-version`.
+A verificação de saúde do serviço no Railway é `/_stcore/health`.
 
 ### Comandos úteis (na pasta do projeto)
 

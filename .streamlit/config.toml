@@ -1,7 +1,7 @@
 # Configurações do app (aparência e segurança)
 
 [server]
-# No computador, só ele mesmo consegue abrir o app. No servidor, o railway.toml
+# No computador, só ele mesmo consegue abrir o app. No servidor, o railpack.json
 # substitui este endereço na hora de ligar.
 # Usamos o número 127.0.0.1 ("este computador"): neste Mac o nome "localhost"
 # não é reconhecido pelo sistema.
