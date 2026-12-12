@@ -57,8 +57,14 @@ def garantir_primeiro_admin() -> None:
     try:
         dados = dados_do_primeiro_admin()
     except Exception as erro:
-        logging.getLogger("painel").warning("secrets.toml ausente ou com erro: %s", type(erro).__name__)
-        dados, problema = None, "Não consegui ler o arquivo de configuração."
+        dados = None
+        if banco.no_railway():
+            problema = "Os dados do primeiro administrador ainda não foram preenchidos."
+        else:
+            logging.getLogger("painel").warning(
+                "secrets.toml ausente ou com erro: %s", type(erro).__name__
+            )
+            problema = "Não consegui ler o arquivo de configuração."
     if dados is not None:
         if not str(dados.get("senha", "")):
             problema = "A senha do primeiro administrador ainda está em branco."
