@@ -134,7 +134,7 @@ e o primeiro nome da pessoa ao modelo Claude Haiku 5.5, o mais barato da Anthrop
 A mesma carteira no mesmo período reaproveita a análise por 15 minutos.
 **Não é recomendação de investimento.**
 
-- **Custo:** menos de US$ 0,001 por análise (mais de 1.000 análises por US$ 1).
+- **Custo medido:** cerca de US$ 0,0013 por análise (uns 750 análises por US$ 1).
 - **Mudar o jeito de escrever:** edite `instrucoes_agente.md` e publique a mudança.
 
 ### Configurar a chave
