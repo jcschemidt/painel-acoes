@@ -142,6 +142,14 @@ No Railway, o serviço precisa de:
 O modo de ligar o app está em `railpack.json` e a versão do Python em `.python-version`.
 A verificação de saúde do serviço no Railway é `/_stcore/health`.
 
+### Como publicar uma mudança
+
+1. Rode os testes: `.venv/bin/python -m pytest testes`
+2. Guarde a mudança: `git add -A` e depois `git commit -m "O que mudou"`
+3. Envie: `git push`
+
+Em cerca de 2 minutos o site mostra a versão nova.
+
 ### Comandos úteis (na pasta do projeto)
 
 | Comando | O que faz |
