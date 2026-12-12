@@ -58,11 +58,12 @@ def _baixar(simbolo: str, periodo: str) -> pd.Series:
     return serie
 
 
-def _yahoo_responde() -> bool:
+def yahoo_responde() -> bool:
     """Testa o Yahoo com o índice Bovespa, que sempre existe."""
     try:
         return not _baixar("^BVSP", "5d").empty
-    except Exception:
+    except Exception as erro:
+        logging.getLogger("painel").warning("Yahoo sem resposta: %r", erro)
         return False
 
 
@@ -76,7 +77,7 @@ def historico(codigo: str):
         logging.getLogger("painel").warning("Falha ao consultar %s: %r", codigo, erro)
         serie = pd.Series(dtype=float)
     if serie.empty:
-        if _yahoo_responde():
+        if yahoo_responde():
             raise CodigoInexistente(codigo)
         raise YahooIndisponivel(codigo)
     return serie, dt.datetime.now(FUSO)

@@ -2,10 +2,11 @@
 
 import logging
 import os
+import threading
 
 import streamlit as st
 
-from nucleo import autenticacao, banco, interface
+from nucleo import autenticacao, banco, cotacoes, interface
 from paginas import acoes, administracao, carteira, conta, entrada
 
 st.set_page_config(page_title="Painel de Ações", page_icon=":material/monitoring:", layout="wide")
@@ -21,6 +22,20 @@ def preparar_registro_de_erros() -> None:
         for destino in destinos:
             destino.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
             registro.addHandler(destino)
+
+
+@st.cache_resource(show_spinner=False)
+def conferir_yahoo_no_servidor() -> None:
+    """Uma vez por ligada, anota nos registros se o Yahoo responde ao servidor."""
+
+    def conferir() -> None:
+        registro = logging.getLogger("painel")
+        if cotacoes.yahoo_responde():
+            registro.warning("Conferência do Yahoo: respondeu.")
+        else:
+            registro.warning("Conferência do Yahoo: NÃO respondeu.")
+
+    threading.Thread(target=conferir, daemon=True).start()
 
 
 def dados_do_primeiro_admin() -> dict:
@@ -117,6 +132,8 @@ def principal() -> None:
         )
         st.stop()
     preparar_registro_de_erros()
+    if banco.no_railway():
+        conferir_yahoo_no_servidor()
     banco.criar_tabelas()
     interface.aplicar_estilo()
     garantir_primeiro_admin()
